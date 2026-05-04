@@ -1,0 +1,30 @@
+ HarvestEstimate {
+        private final Crop crop;
+
+            public HarvestEstimate(Crop crop) {
+                        this.crop = crop;
+            }
+
+                public String generateReport() {
+                            double yield = crop.calculateYield();
+                                    double revenue = crop.calculateRevenue();
+                                            int days = crop.getHarvestDays();
+
+                                                    return String.format(
+                                                                        "Crop: %s%nEstimated Yield: %.2f tons%nHarvest in: %d days%nEstimated Revenue: ₱%.2f",
+                                                                                        crop.getName(), yield, days, revenue
+                                                    );
+                }
+
+                    // Optional: quick test
+                        public static void main(String[] args) {
+                                    Crop sampleCrop = new Crop("Rice", 100, 50, 30); // example values
+                                            HarvestEstimate estimate = new HarvestEstimate(sampleCrop);
+
+                                                    System.out.println(estimate.generateReport());
+                        }
+}
+                        
+                                                    )
+                
+            

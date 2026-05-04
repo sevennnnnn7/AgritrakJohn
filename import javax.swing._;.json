@@ -1,0 +1,70 @@
+import javax.swing.*;
+import java.awt.event.*;
+
+public class AgriTrackGUI {
+
+        public static void main(String[] args) {
+
+                    JFrame frame = new JFrame("AgriTrack");
+                            frame.setSize(400, 250);
+                                    frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+                                            frame.setLayout(null);
+
+                                                    JLabel cropLabel = new JLabel("Select Crop:");
+                                                            cropLabel.setBounds(30, 30, 100, 25);
+                                                                    frame.add(cropLabel);
+
+                                                                            String[] crops = {"RootCrop", "Grain"};
+                                                                                    JComboBox<String> cropBox = new JComboBox<>(crops);
+                                                                                            cropBox.setBounds(150, 30, 150, 25);
+                                                                                                    frame.add(cropBox);
+
+                                                                                                            JLabel areaLabel = new JLabel("Area (hectares):");
+                                                                                                                    areaLabel.setBounds(30, 70, 120, 25);
+                                                                                                                            frame.add(areaLabel);
+
+                                                                                                                                    JTextField areaField = new JTextField();
+                                                                                                                                            areaField.setBounds(150, 70, 150, 25);
+                                                                                                                                                    frame.add(areaField);
+
+                                                                                                                                                            JButton calcButton = new JButton("Calculate");
+                                                                                                                                                                    calcButton.setBounds(120, 120, 120, 30);
+                                                                                                                                                                            frame.add(calcButton);
+
+                                                                                                                                                                                    calcButton.addActionListener(new ActionListener() {
+                                                                                                                                                                                                    public void actionPerformed(ActionEvent e) {
+                                                                                                                                                                                                                        try {
+                                                                                                                                                                                                                                                String selectedCrop = (String) cropBox.getSelectedItem();
+                                                                                                                                                                                                                                                                    double area = Double.parseDouble(areaField.getText());
+
+                                                                                                                                                                                                                                                                                        Crop crop;
+
+                                                                                                                                                                                                                                                                                                            if (selectedCrop.equals("RootCrop")) {
+                                                                                                                                                                                                                                                                                                                                        crop = new RootCrop("Root Crop", area, 15000);
+                                                                                                                                                                                                                                                                                                            } else {
+                                                                                                                                                                                                                                                                                                                                        crop = new Grain("Grain", area, 12000);
+                                                                                                                                                                                                                                                                                                            }
+
+                                                                                                                                                                                                                                                                                                                                HarvestEstimate estimate = new HarvestEstimate(crop);
+
+                                                                                                                                                                                                                                                                                                                                                    JOptionPane.showMessageDialog(frame,
+                                                                                                                                                                                                                                                                                                                                                                                estimate.generateReport());
+
+                                                                                                                                                                                                                        } catch (NumberFormatException ex) {
+                                                                                                                                                                                                                                                JOptionPane.showMessageDialog(frame,
+                                                                                                                                                                                                                                                                            "Please enter a valid number!");
+                                                                                                                                                                                                                        }
+                                                                                                                                                                                                    }
+                                                                                                                                                                                    });
+
+                                                                                                                                                                                            frame.setVisible(true);
+        }
+}
+                                                                                                                                                                                                                        }
+                                                                                                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                        }
+                                                                                                                                                                                                    }
+                                                                                                                                                                                    })
+        }
+}

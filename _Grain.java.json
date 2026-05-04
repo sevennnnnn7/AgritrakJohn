@@ -1,0 +1,20 @@
+// Grain.java
+public class Grain extends Crop {
+
+        public Grain(String name, double area, double pricePerTon) {
+                    super(name, area, pricePerTon);
+        }
+
+            @Override
+                public double calculateYield() {
+                            return getArea() * 5; // example: 5 tons per hectare
+                }
+
+                    @Override
+                        public int getHarvestDays() {
+                                    return 120;
+                        }
+}
+                        
+                
+        
